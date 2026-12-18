@@ -11,3 +11,7 @@ Open web/index.html in a recent browser or install the test APK from the Android
 - CI uses a temporary test signing key. A build from another run needs the previous installation removed, which erases local saves. Back up before switching builds. Do not publish this APK as a signed store release.
 
 No accounts, servers or external sound files. Artwork includes two generated background plates, original Canvas figures, a procedural Web Audio score and synthesized sound effects. Progress is local to each installation or browser.
+
+## Testing on a touch viewport
+
+With Python Playwright and Chromium installed, run `python tests/mobile.py` from the repository root. Set CHROME if using a custom Chromium executable. This goes from the first launch through a real touch duel, loot selection and a reload. The Node checks also simulate a 13-duel campaign using gear and training, with deterministic randomness. They do not emulate an Android device.

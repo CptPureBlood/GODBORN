@@ -1,0 +1,25 @@
+name: GODBORN Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**', 'android/**', 'tests/**']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check game and package offline APK
+        run: |
+          node tests/check.mjs
+          bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GODBORN-Android
+          path: build/GODBORN.apk
+          if-no-files-found: error
